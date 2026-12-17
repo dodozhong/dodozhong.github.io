@@ -130,13 +130,6 @@ h2.year { border-bottom: none; margin-bottom: .6rem; color: var(--muted); font-s
   .news-date, .entry-when { flex-basis: auto; }
 }
 
-/* 简介下方的圆角链接按钮 */
-.link-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
-.link-pills a {
-  border: 1px solid var(--border); border-radius: 999px; padding: .2rem .85rem;
-  font-size: .85rem; color: var(--text); background: var(--bg);
-}
-.link-pills a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* 竖长的头像图片裁成圆形时，取中间偏上的部分 */
 .author-avatar { object-position: 50% 45%; }

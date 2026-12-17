@@ -107,8 +107,7 @@ content:
           - { name: details, label: Details（支持 Markdown）, type: text }
       - { name: skills, label: Skills（CV 页面）, type: string, list: true }
       - { name: awards, label: Honors & Awards, type: string, list: true }
-      - { name: email, label: Email（侧边栏文字）, type: string }
-      - { name: email_link, label: Email（按钮链接，可留空）, type: string }
+      - { name: email, label: Email（侧边栏）, type: string }
       - { name: office, label: Office, type: string }
       - { name: cv, label: CV（PDF 路径）, type: file }
       - { name: google_scholar, label: Google Scholar URL, type: string }

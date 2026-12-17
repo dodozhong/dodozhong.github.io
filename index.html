@@ -5,14 +5,6 @@ layout: default
 <h1 class="page-title">About me</h1>
 <div class="bio">{{ p.bio | markdownify }}</div>
 
-<div class="link-pills">
-  {% if p.google_scholar and p.google_scholar != "" %}<a href="{{ p.google_scholar }}">Google Scholar</a>{% endif %}
-  {% if p.linkedin and p.linkedin != "" %}<a href="{{ p.linkedin }}">LinkedIn</a>{% endif %}
-  {% if p.orcid and p.orcid != "" %}<a href="{{ p.orcid }}">ORCID</a>{% endif %}
-  {% if p.github and p.github != "" %}<a href="{{ p.github }}">GitHub</a>{% endif %}
-  <a href="{{ '/cv/' | relative_url }}">CV</a>
-  {% if p.email_link and p.email_link != "" %}<a href="mailto:{{ p.email_link }}">Email</a>{% endif %}
-</div>
 
 {% if p.research_interests and p.research_interests.size > 0 %}
 <h2>Research Interests</h2>

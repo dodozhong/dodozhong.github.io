@@ -76,7 +76,6 @@ awards:
 # 联系方式和链接：留空 "" 就不显示
 # 建议用学校邮箱，并写成 name [at] esf [dot] edu 的形式防止被爬虫抓取
 email: ""                        # 侧边栏显示的文字（防爬虫写法）
-email_link: ""                   # 首页 Email 按钮用的真实邮箱，留空就不显示按钮
 office: ""
 cv: ""                           # 想公开 CV 时，把删掉隐私信息的 PDF 放到 assets/cv.pdf，这里填 /assets/cv.pdf
 google_scholar: https://scholar.google.com/citations?hl=en&user=062rPtkAAAAJ
