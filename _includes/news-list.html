@@ -1,5 +1,6 @@
 {% comment %}
   用法：{% include news-list.html limit=5 %}；不写 limit 就显示全部
+  正文默认只显示前 3 行，超过的部分点 "Read more" 就地展开
 {% endcomment %}
 {% assign items = site.news | sort: "date" | reverse %}
 {% if include.limit %}{% assign items = items | slice: 0, include.limit %}{% endif %}
@@ -11,10 +12,26 @@
       <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
       {% assign body = item.content | strip_html | strip %}
       {% if body != "" %}
-        {% assign short = body | truncatewords: 40 %}
-        <div class="news-content">{{ short }}{% if short != body %} <a href="{{ item.url | relative_url }}">Read more</a>{% endif %}</div>
+      <div class="news-content collapsible">{{ item.content | markdownify }}</div>
+      <button class="show-more" type="button" hidden aria-expanded="false">Read more</button>
       {% endif %}
     </div>
   </li>
   {% endfor %}
 </ul>
+<script>
+  (function () {
+    document.querySelectorAll('.news-content.collapsible').forEach(function (box) {
+      var btn = box.nextElementSibling;
+      if (!btn || !btn.classList.contains('show-more')) return;
+      // 内容没超过 3 行就不显示按钮
+      if (box.scrollHeight <= box.clientHeight + 2) { box.classList.remove('collapsible'); return; }
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        var open = box.classList.toggle('expanded');
+        btn.textContent = open ? 'Show less' : 'Read more';
+        btn.setAttribute('aria-expanded', open);
+      });
+    });
+  })();
+</script>

@@ -146,3 +146,18 @@ a.news-title:hover { color: var(--accent); }
 .copy-btn:hover { border-color: var(--accent); }
 .feed-open { font-size: .85rem; }
 .feed-note { margin-top: 1.6rem; font-size: .9rem; }
+
+/* news 正文折叠：默认 3 行，点 Read more 展开 */
+.news-content.collapsible { max-height: 4.9em; overflow: hidden; position: relative; }
+.news-content.collapsible::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.6em;
+  background: linear-gradient(to bottom, transparent, var(--bg));
+}
+.news-content.collapsible.expanded { max-height: none; }
+.news-content.collapsible.expanded::after { display: none; }
+.news-content p + p { margin-top: .5rem; }
+.show-more {
+  font: inherit; font-size: .85rem; color: var(--accent); background: none; border: 0;
+  padding: 0; margin-top: .2rem; cursor: pointer;
+}
+.show-more:hover { text-decoration: underline; }
