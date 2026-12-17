@@ -1,0 +1,13 @@
+# 顶部导航栏：调整顺序就是调整显示顺序，删掉一行就不显示
+- title: About
+  url: /
+- title: News
+  url: /news/
+- title: Publications
+  url: /publications/
+- title: Talks & Posters
+  url: /talks/
+- title: Blog
+  url: /blog/
+- title: CV
+  url: /cv/

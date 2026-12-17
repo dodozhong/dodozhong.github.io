@@ -1,0 +1,10 @@
+# ------------------------------------------------------------
+# 报告和海报：新的写在最上面
+# type 填 Poster / Talk / Invited Talk 等
+# ------------------------------------------------------------
+- title: "Quantify Effects of Non-Antibiotic Emerging Contaminants on Antibiotic Resistance Dissemination through Horizontal Gene Transfer"
+  type: Poster
+  event: "9th International Conference on Microbiome Engineering (ICME 9), SBE"
+  location: ""
+  date: "Dec 2026"              # 显示用的日期文字
+  link: ""

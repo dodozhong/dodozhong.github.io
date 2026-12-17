@@ -34,6 +34,44 @@ content:
         label: Details（可选，支持 Markdown）
         type: text
 
+  # ---------- Blog：较长的文章 ----------
+  - name: blog
+    label: Blog
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: date
+        label: Date（发布时间）
+        type: date
+        required: true
+        options:
+          time: true
+          format: yyyy-MM-dd HH:mm
+      - { name: body, label: Content（支持 Markdown）, type: text }
+
+  # ---------- 报告和海报 ----------
+  - name: talks
+    label: Talks & Posters
+    type: file
+    path: _data/talks.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: type, label: Type（Poster / Talk）, type: string }
+      - { name: event, label: Event, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: date, label: Date（显示文字，如 Dec 2026）, type: string }
+      - { name: link, label: Link, type: string }
+
   # ---------- 个人信息 ----------
   - name: profile
     label: Profile
@@ -45,6 +83,9 @@ content:
       - { name: position, label: Position, type: string }
       - { name: affiliation, label: Affiliation, type: string }
       - { name: photo, label: Photo, type: image }
+      - { name: tagline, label: 侧边栏简介（一句话）, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: affiliation_short, label: 侧边栏单位简称, type: string }
       - { name: bio, label: Bio（支持 Markdown）, type: text }
       - { name: research_interests, label: Research Interests, type: string, list: true }
       - name: education
@@ -55,8 +96,19 @@ content:
           - { name: degree, label: Degree, type: string }
           - { name: school, label: School, type: string }
           - { name: years, label: Years, type: string }
+      - name: experience
+        label: Experience（CV 页面）
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: org, label: Organization, type: string }
+          - { name: years, label: Years, type: string }
+          - { name: details, label: Details（支持 Markdown）, type: text }
+      - { name: skills, label: Skills（CV 页面）, type: string, list: true }
       - { name: awards, label: Honors & Awards, type: string, list: true }
-      - { name: email, label: Email, type: string }
+      - { name: email, label: Email（侧边栏文字）, type: string }
+      - { name: email_link, label: Email（按钮链接，可留空）, type: string }
       - { name: office, label: Office, type: string }
       - { name: cv, label: CV（PDF 路径）, type: file }
       - { name: google_scholar, label: Google Scholar URL, type: string }

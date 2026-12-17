@@ -8,26 +8,32 @@
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="masthead">
+    <div class="masthead-inner">
       <a class="site-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
       <nav class="site-nav">
-        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>About</a>
-        <a href="{{ '/news/' | relative_url }}" {% if page.url == '/news/' %}class="active"{% endif %}>News</a>
-        <a href="{{ '/publications/' | relative_url }}" {% if page.url == '/publications/' %}class="active"{% endif %}>Publications</a>
-        {% if site.data.profile.cv and site.data.profile.cv != "" %}<a href="{{ site.data.profile.cv | relative_url }}">CV</a>{% endif %}
+        {% for item in site.data.navigation %}
+        {% assign active = false %}
+        {% if item.url == '/' %}{% if page.url == '/' %}{% assign active = true %}{% endif %}
+        {% elsif page.url contains item.url %}{% assign active = true %}{% endif %}
+        <a href="{{ item.url | relative_url }}"{% if active %} class="active"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    {{ content }}
-  </main>
+  <div class="page-wrap">
+    {% include author-profile.html %}
+    <main class="content">
+      {{ content }}
+    </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="container">
+    <div class="footer-inner">
       &copy; {{ site.time | date: '%Y' }} {{ site.data.profile.name }}
-      · <a href="{{ '/feed/news.xml' | relative_url }}">RSS</a>
+      · <a href="{{ '/feed/news.xml' | relative_url }}">News RSS</a>
+      · <a href="{{ '/feed.xml' | relative_url }}">Blog RSS</a>
       · Last updated {{ site.time | date: '%b %-d, %Y' }}
     </div>
   </footer>

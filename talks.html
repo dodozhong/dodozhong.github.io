@@ -1,0 +1,21 @@
+---
+layout: page
+title: Talks & Posters
+permalink: /talks/
+---
+{% if site.data.talks and site.data.talks.size > 0 %}
+<ul class="entry-list">
+  {% for t in site.data.talks %}
+  <li class="entry">
+    <span class="entry-when">{{ t.date }}</span>
+    <div class="entry-main">
+      <span class="entry-title">{% if t.link and t.link != "" %}<a href="{{ t.link }}">{{ t.title }}</a>{% else %}{{ t.title }}{% endif %}</span>
+      {% if t.type and t.type != "" %}<span class="tag">{{ t.type }}</span>{% endif %}
+      <div class="entry-sub">{{ t.event }}{% if t.location and t.location != "" %} · {{ t.location }}{% endif %}</div>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">No talks yet.</p>
+{% endif %}

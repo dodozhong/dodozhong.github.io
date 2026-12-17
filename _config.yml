@@ -24,6 +24,13 @@ defaults:
       path: ""
     values:
       layout: page
+  # Blog 文章：放在 _posts/，网址为 /blog/年/月/标题/
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:year/:month/:title/
 
 plugins:
   - jekyll-feed

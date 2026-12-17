@@ -1,7 +1,8 @@
 # 个人学术主页
 
 学术极简风个人主页，基于 Jekyll，托管在 GitHub Pages，**完全免费**。
-包含 About、News（带发布时间，自动生成 RSS）、Publications 三个页面，自动适配手机和深色模式。
+布局参考 [academicpages](https://github.com/academicpages/academicpages.github.io)：顶部导航栏 + 左侧个人信息边栏。
+包含 About、News（带发布时间，自动生成 RSS）、Publications、Talks & Posters、Blog、CV 六个页面，自动适配手机和深色模式。
 
 ---
 
@@ -9,9 +10,12 @@
 
 | 要改什么 | 文件 |
 |---|---|
-| 名字、职位、简介、研究方向、联系方式、链接 | `_data/profile.yml` |
+| 名字、简介、研究方向、侧边栏信息、联系方式、链接、CV 页面的教育/经历/技能/奖项 | `_data/profile.yml` |
 | 论文列表 | `_data/publications.yml` |
 | News | `_news/` 文件夹，一条 news 一个文件 |
+| 报告和海报 | `_data/talks.yml` |
+| Blog 文章 | `_posts/` 文件夹，文件名 `年-月-日-标题.md`，格式和 news 一样 |
+| 顶部导航栏 | `_data/navigation.yml` |
 | 头像 | 把照片放进 `assets/img/`，然后改 `profile.yml` 里的 `photo` |
 | CV | 把 PDF 放到 `assets/cv.pdf`，然后在 `profile.yml` 里填 `cv: /assets/cv.pdf` |
 | 网站地址 | `_config.yml` 里的 `url`、`title` |
@@ -57,9 +61,11 @@ date: 2027-01-05 14:30:00 -0500
 ## 三、以后随时更新：用 Pages CMS 网页后台
 
 1. 打开 https://app.pagescms.org ，用 GitHub 账号登录，授权访问你的网站仓库。
-2. 选择 `你的用户名.github.io` 仓库，左边会出现三个栏目：
+2. 选择 `你的用户名.github.io` 仓库，左边会出现五个栏目：
    - **News**：点 *Add an entry*，填标题、发布时间、内容，点 *Save* 就发布了。
-   - **Profile**：改个人信息。
+   - **Blog**：写较长的文章。
+   - **Talks & Posters**：增删报告和海报。
+   - **Profile**：改个人信息和 CV 页面内容。
    - **Publications**：增删论文。
 3. 保存后 1–2 分钟网站自动更新。手机浏览器也可以用。
 

@@ -6,7 +6,12 @@ name: Zihan Zhong
 name_native: ""                  # 中文名，想显示就填，例如 钟XX
 position: Ph.D. Student
 affiliation: You Lab, SUNY College of Environmental Science and Forestry (SUNY ESF)
-photo: ""                        # 不放照片；以后想放就填 /assets/img/me.jpg
+photo: /assets/img/avatar.png    # 头像；换图时替换这个文件或改路径
+
+# 左侧边栏显示的内容
+tagline: Ph.D. Student · Microbial Ecology
+location: Syracuse, NY
+affiliation_short: SUNY ESF
 
 bio: |
   I am a Ph.D. student in the [You Lab](https://www.environresearch.net) at the
@@ -33,6 +38,34 @@ education:
     school: Institute for Advanced Study, Shenzhen University
     years: 2020 – 2024
 
+# CV 页面的经历（只放公开内容）
+experience:
+  - title: Ph.D. Student
+    org: You Lab, SUNY College of Environmental Science and Forestry
+    years: 2025 – present
+    details: ""
+  - title: Teaching Assistant, Ecology
+    org: Shenzhen University
+    years: 2023 – 2024
+    details: Graded assignments and answered students' academic questions.
+  - title: Team Captain, China Undergraduate Life Sciences Contest
+    org: Shenzhen University
+    years: 2022 – 2023
+    details: Isolated bacterial strains able to grow on ibuprofen or paracetamol as the sole carbon source; identified strains by PCR.
+  - title: Lab Assistant, Laboratory of Ecotoxicology
+    org: Institute for Advanced Study, Shenzhen University
+    years: 2020 – 2024
+    details: Cultured marine diatoms (e.g., *Phaeodactylum tricornutum*, *Thalassiosira weissflogii*) under varying nutrient, temperature, and salinity conditions; used ICP-MS, fluorescence microscopy, SEM, and flow cytometry.
+  - title: Summer Camp, Structural Biology, Chemical Biology, and Medicinal Chemistry
+    org: Tsinghua University – Peking University Center for Life Sciences
+    years: 2021
+    details: ""
+
+skills:
+  - "Lab: PCR, SEM, ICP-MS, flow cytometry, fluorescence microscopy, microbial isolation and culture"
+  - "Programming and data: R, Python (PyTorch), C"
+  - "Tools: SigmaPlot, Origin, EndNote, Zotero"
+
 awards:
   - AIChE Conference Travel Grant (2026)
   - Star of Study, Shenzhen University (2023)
@@ -42,10 +75,11 @@ awards:
 
 # 联系方式和链接：留空 "" 就不显示
 # 建议用学校邮箱，并写成 name [at] esf [dot] edu 的形式防止被爬虫抓取
-email: ""
+email: ""                        # 侧边栏显示的文字（防爬虫写法）
+email_link: ""                   # 首页 Email 按钮用的真实邮箱，留空就不显示按钮
 office: ""
 cv: ""                           # 想公开 CV 时，把删掉隐私信息的 PDF 放到 assets/cv.pdf，这里填 /assets/cv.pdf
-google_scholar: ""
-github: ""
+google_scholar: https://scholar.google.com/citations?hl=en&user=062rPtkAAAAJ
+github: https://github.com/dodozhong
 linkedin: https://www.linkedin.com/in/zihan-zhong-5a85682aa/
-orcid: ""
+orcid: https://orcid.org/0000-0002-0940-2300

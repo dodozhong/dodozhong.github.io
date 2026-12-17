@@ -1,0 +1,66 @@
+---
+layout: page
+title: CV
+permalink: /cv/
+---
+{% assign p = site.data.profile %}
+{% if p.cv and p.cv != "" %}<p><a href="{{ p.cv | relative_url }}">Download CV (PDF)</a></p>{% endif %}
+
+{% if p.education and p.education.size > 0 %}
+<h2>Education</h2>
+<ul class="entry-list">
+  {% for e in p.education %}
+  <li class="entry">
+    <span class="entry-when">{{ e.years }}</span>
+    <div class="entry-main"><div class="entry-title">{{ e.degree }}</div><div class="entry-sub">{{ e.school }}</div></div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if p.experience and p.experience.size > 0 %}
+<h2>Research &amp; Experience</h2>
+<ul class="entry-list">
+  {% for x in p.experience %}
+  <li class="entry">
+    <span class="entry-when">{{ x.years }}</span>
+    <div class="entry-main">
+      <div class="entry-title">{{ x.title }}</div>
+      <div class="entry-sub">{{ x.org }}</div>
+      {% if x.details and x.details != "" %}<div class="entry-details">{{ x.details | markdownify }}</div>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>Publications</h2>
+<ul class="pub-list">
+  {% for pub in site.data.publications %}{% include publication.html pub=pub %}{% endfor %}
+</ul>
+
+{% if site.data.talks and site.data.talks.size > 0 %}
+<h2>Talks &amp; Posters</h2>
+<ul class="entry-list">
+  {% for t in site.data.talks %}
+  <li class="entry">
+    <span class="entry-when">{{ t.date }}</span>
+    <div class="entry-main"><span class="entry-title">{{ t.title }}</span>{% if t.type and t.type != "" %}<span class="tag">{{ t.type }}</span>{% endif %}<div class="entry-sub">{{ t.event }}</div></div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if p.awards and p.awards.size > 0 %}
+<h2>Honors &amp; Awards</h2>
+<ul class="awards">
+  {% for a in p.awards %}<li>{{ a }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+{% if p.skills and p.skills.size > 0 %}
+<h2>Skills</h2>
+<ul class="skills">
+  {% for s in p.skills %}<li>{{ s }}</li>{% endfor %}
+</ul>
+{% endif %}
