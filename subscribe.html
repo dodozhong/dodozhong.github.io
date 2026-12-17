@@ -1,0 +1,31 @@
+---
+layout: page
+title: Subscribe
+permalink: /subscribe/
+---
+<p>Get updates in an RSS reader (for example <a href="https://feedly.com">Feedly</a> or <a href="https://www.inoreader.com">Inoreader</a>): copy a feed address below and add it to your reader. New posts will show up there automatically.</p>
+
+{% assign feeds = "News|/feed/news.xml,Blog|/feed.xml" | split: "," %}
+{% for f in feeds %}
+{% assign parts = f | split: "|" %}
+{% capture full %}{{ site.url }}{{ site.baseurl }}{{ parts[1] }}{% endcapture %}
+<h2>{{ parts[0] }}</h2>
+<div class="feed-box">
+  <code class="feed-url">{{ full }}</code>
+  <button class="copy-btn" type="button" data-url="{{ full }}">Copy</button>
+  <a class="feed-open" href="https://feedly.com/i/subscription/feed/{{ full | uri_escape }}">Add to Feedly</a>
+</div>
+{% endfor %}
+
+<p class="muted feed-note">Opening a feed address directly in the browser shows raw XML: that file is meant for RSS readers, not for reading.</p>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      navigator.clipboard.writeText(btn.dataset.url).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+</script>

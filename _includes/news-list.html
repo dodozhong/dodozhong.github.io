@@ -8,9 +8,12 @@
   <li class="news-item">
     <time class="news-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
     <div class="news-body">
-      <span class="news-title">{{ item.title }}</span>
-      {% assign body = item.content | strip %}
-      {% if body != "" %}<div class="news-content">{{ item.content | markdownify }}</div>{% endif %}
+      <a class="news-title" href="{{ item.url | relative_url }}">{{ item.title }}</a>
+      {% assign body = item.content | strip_html | strip %}
+      {% if body != "" %}
+        {% assign short = body | truncatewords: 40 %}
+        <div class="news-content">{{ short }}{% if short != body %} <a href="{{ item.url | relative_url }}">Read more</a>{% endif %}</div>
+      {% endif %}
     </div>
   </li>
   {% endfor %}
