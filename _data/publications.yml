@@ -1,0 +1,22 @@
+# ------------------------------------------------------------
+# 论文列表：新的写在最上面
+# selected: true 的会显示在首页
+# 作者里你自己的名字用 **双星号** 加粗
+# ------------------------------------------------------------
+- title: "Silicon Limitation Impairs the Tolerance of Marine Diatoms to Pristine Microplastics"
+  authors: "Chen F., Ma J., **Zhong Z.**, et al."
+  venue: "Environmental Science & Technology, 57(8): 3291–3300"
+  year: 2023
+  selected: true
+  pdf: ""
+  doi: https://doi.org/10.1021/acs.est.2c09305
+  code: ""
+
+- title: "Comparison between discarded facemask and common plastic waste on microbial colonization and physiochemical properties during aging in seawater"
+  authors: "Ma J., Chen F., Chen C. C., Zhang Z., **Zhong Z.**, et al."
+  venue: "Journal of Hazardous Materials, 455: 131583"
+  year: 2023
+  selected: true
+  pdf: ""
+  doi: https://doi.org/10.1016/j.jhazmat.2023.131583
+  code: ""

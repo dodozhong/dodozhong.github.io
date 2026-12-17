@@ -1,0 +1,81 @@
+# Pages CMS 后台配置（https://pagescms.org）
+# 用 GitHub 登录 app.pagescms.org，选这个仓库，就能在网页上编辑下面三项内容
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  # ---------- News：随时发布更新 ----------
+  - name: news
+    label: News
+    type: collection
+    path: _news
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title（一句话标题，会显示在主页）
+        type: string
+        required: true
+      - name: date
+        label: Date（发布时间）
+        type: date
+        required: true
+        options:
+          time: true
+          format: yyyy-MM-dd HH:mm
+      - name: body
+        label: Details（可选，支持 Markdown）
+        type: text
+
+  # ---------- 个人信息 ----------
+  - name: profile
+    label: Profile
+    type: file
+    path: _data/profile.yml
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: name_native, label: 中文名, type: string }
+      - { name: position, label: Position, type: string }
+      - { name: affiliation, label: Affiliation, type: string }
+      - { name: photo, label: Photo, type: image }
+      - { name: bio, label: Bio（支持 Markdown）, type: text }
+      - { name: research_interests, label: Research Interests, type: string, list: true }
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - { name: degree, label: Degree, type: string }
+          - { name: school, label: School, type: string }
+          - { name: years, label: Years, type: string }
+      - { name: awards, label: Honors & Awards, type: string, list: true }
+      - { name: email, label: Email, type: string }
+      - { name: office, label: Office, type: string }
+      - { name: cv, label: CV（PDF 路径）, type: file }
+      - { name: google_scholar, label: Google Scholar URL, type: string }
+      - { name: github, label: GitHub URL, type: string }
+      - { name: linkedin, label: LinkedIn URL, type: string }
+      - { name: orcid, label: ORCID URL, type: string }
+
+  # ---------- 论文 ----------
+  - name: publications
+    label: Publications
+    type: file
+    path: _data/publications.yml
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: authors, label: Authors（自己名字用 **加粗**）, type: string }
+      - { name: venue, label: Journal / Conference, type: string }
+      - { name: year, label: Year, type: number }
+      - { name: selected, label: Show on homepage, type: boolean }
+      - { name: pdf, label: PDF link, type: string }
+      - { name: doi, label: DOI link, type: string }
+      - { name: code, label: Code link, type: string }

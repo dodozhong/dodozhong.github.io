@@ -1,0 +1,44 @@
+# ------------------------------------------------------------
+# 网站基础设置（改完需要重新发布，Pages CMS 里不编辑这个文件）
+# 个人信息请改 _data/profile.yml
+# ------------------------------------------------------------
+title: "Zihan Zhong"
+description: "Personal academic homepage"
+lang: en
+
+# 如果仓库名是 你的用户名.github.io，url 填 https://你的用户名.github.io，baseurl 留空
+url: "https://dodozhong.github.io"
+baseurl: ""
+
+timezone: America/New_York
+
+markdown: kramdown
+permalink: pretty
+
+collections:
+  news:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+# RSS 订阅：/feed/news.xml
+feed:
+  collections:
+    news:
+      path: "/feed/news.xml"
+
+exclude:
+  - README.md
+  - WORKLOG.md
+  - HANDOFF.md
+  - .pages.yml
+  - Gemfile
+  - Gemfile.lock

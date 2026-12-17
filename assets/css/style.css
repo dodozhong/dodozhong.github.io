@@ -1,0 +1,114 @@
+/* ---------- 学术极简风 ---------- */
+:root {
+  --text: #222;
+  --muted: #6b6b6b;
+  --accent: #1f4e8c;
+  --border: #e6e6e6;
+  --bg: #fff;
+  --max: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e4e4e4;
+    --muted: #9a9a9a;
+    --accent: #8fb4ec;
+    --border: #333;
+    --bg: #161616;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+               "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+.container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { line-height: 1.3; font-weight: 600; }
+h2 {
+  font-size: 1.25rem;
+  margin: 2.4rem 0 1rem;
+  padding-bottom: .35rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: baseline; justify-content: space-between;
+}
+h3 { font-size: 1rem; margin: 1.4rem 0 .4rem; }
+.muted { color: var(--muted); }
+
+/* header */
+.site-header { border-bottom: 1px solid var(--border); }
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem; padding-top: 14px; padding-bottom: 14px;
+}
+.site-name { font-weight: 600; color: var(--text); font-size: 1.05rem; }
+.site-nav a { margin-left: 1.2rem; color: var(--muted); font-size: .95rem; }
+.site-nav a:first-child { margin-left: 0; }
+.site-nav a.active, .site-nav a:hover { color: var(--text); text-decoration: none; }
+
+main { padding-top: 2.2rem; padding-bottom: 3rem; }
+.page-title { font-size: 1.7rem; margin: 0 0 1.2rem; }
+
+/* profile */
+.profile { display: flex; gap: 28px; align-items: center; }
+.profile-photo {
+  width: 150px; height: 150px; object-fit: cover;
+  border-radius: 50%; flex-shrink: 0; border: 1px solid var(--border);
+}
+.profile-name { font-size: 1.8rem; margin: 0 0 .3rem; }
+.name-native { font-weight: 400; color: var(--muted); font-size: 1.3rem; margin-left: .3rem; }
+.profile-position { font-size: 1.02rem; }
+.profile-affiliation { color: var(--muted); }
+.profile-links { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: .95rem; }
+.profile-links + .profile-links { margin-top: .2rem; }
+
+.bio p { margin: 0 0 .8rem; }
+.interests { margin: 0; padding-left: 1.2rem; }
+
+.see-all { font-size: .85rem; font-weight: 400; }
+
+/* news */
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-item { display: flex; gap: 1.2rem; padding: .45rem 0; }
+.news-date { flex: 0 0 105px; color: var(--muted); font-size: .92rem; font-variant-numeric: tabular-nums; padding-top: .05rem; }
+.news-body { flex: 1; min-width: 0; }
+.news-content { color: var(--muted); font-size: .95rem; }
+.news-content p { margin: .15rem 0 0; }
+
+/* publications */
+.pub-list { list-style: none; padding: 0; margin: 0; }
+.pub { margin-bottom: 1.1rem; }
+.pub-title { font-weight: 600; }
+.pub-authors strong { color: var(--text); }
+.pub-venue { color: var(--muted); font-size: .95rem; }
+.pub-links a { font-size: .85rem; margin-right: .5rem; border: 1px solid var(--border); padding: 0 .45rem; border-radius: 3px; }
+.pub-links a:hover { text-decoration: none; border-color: var(--accent); }
+h2.year { border-bottom: none; margin-bottom: .6rem; color: var(--muted); font-size: 1.05rem; }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .85rem; padding: 18px 0 28px; }
+
+@media (max-width: 600px) {
+  .profile { flex-direction: column; text-align: center; }
+  .profile-links { justify-content: center; }
+  .news-item { flex-direction: column; gap: 0; }
+  .news-date { flex-basis: auto; }
+}
+
+/* education & awards */
+.edu-list { list-style: none; padding: 0; margin: 0; }
+.edu-item { display: flex; gap: 1.2rem; padding: .35rem 0; }
+.edu-years { flex: 0 0 105px; color: var(--muted); font-size: .92rem; padding-top: .05rem; }
+.awards { margin: 0; padding-left: 1.2rem; }
+@media (max-width: 600px) {
+  .edu-item { flex-direction: column; gap: 0; }
+}

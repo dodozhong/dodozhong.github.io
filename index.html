@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{% assign p = site.data.profile %}
+<section class="profile">
+  {% if p.photo and p.photo != "" %}<img class="profile-photo" src="{{ p.photo | relative_url }}" alt="Photo of {{ p.name }}">{% endif %}
+  <div class="profile-text">
+    <h1 class="profile-name">{{ p.name }}{% if p.name_native and p.name_native != "" %} <span class="name-native">{{ p.name_native }}</span>{% endif %}</h1>
+    <div class="profile-position">{{ p.position }}</div>
+    <div class="profile-affiliation">{{ p.affiliation }}</div>
+    <ul class="profile-links">
+      {% if p.email and p.email != "" %}<li>{{ p.email }}</li>{% endif %}
+      {% if p.office and p.office != "" %}<li>{{ p.office }}</li>{% endif %}
+    </ul>
+    <ul class="profile-links">
+      {% if p.cv and p.cv != "" %}<li><a href="{{ p.cv | relative_url }}">CV</a></li>{% endif %}
+      {% if p.google_scholar and p.google_scholar != "" %}<li><a href="{{ p.google_scholar }}">Google Scholar</a></li>{% endif %}
+      {% if p.github and p.github != "" %}<li><a href="{{ p.github }}">GitHub</a></li>{% endif %}
+      {% if p.linkedin and p.linkedin != "" %}<li><a href="{{ p.linkedin }}">LinkedIn</a></li>{% endif %}
+      {% if p.orcid and p.orcid != "" %}<li><a href="{{ p.orcid }}">ORCID</a></li>{% endif %}
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>About</h2>
+  <div class="bio">{{ p.bio | markdownify }}</div>
+  {% if p.research_interests and p.research_interests.size > 0 %}
+  <h3>Research Interests</h3>
+  <ul class="interests">
+    {% for r in p.research_interests %}<li>{{ r }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+</section>
+
+<section>
+  <h2>News <a class="see-all" href="{{ '/news/' | relative_url }}">All news →</a></h2>
+  {% include news-list.html limit=5 %}
+</section>
+
+{% if p.education and p.education.size > 0 %}
+<section>
+  <h2>Education</h2>
+  <ul class="edu-list">
+    {% for e in p.education %}
+    <li class="edu-item">
+      <span class="edu-years">{{ e.years }}</span>
+      <div><strong>{{ e.degree }}</strong><br><span class="muted">{{ e.school }}</span></div>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section>
+  <h2>Selected Publications <a class="see-all" href="{{ '/publications/' | relative_url }}">All →</a></h2>
+  <ul class="pub-list">
+    {% for pub in site.data.publications %}{% if pub.selected %}{% include publication.html pub=pub %}{% endif %}{% endfor %}
+  </ul>
+</section>
+
+{% if p.awards and p.awards.size > 0 %}
+<section>
+  <h2>Honors &amp; Awards</h2>
+  <ul class="awards">
+    {% for a in p.awards %}<li>{{ a }}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

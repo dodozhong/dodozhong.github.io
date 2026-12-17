@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="{{ '/' | relative_url }}">{{ site.data.profile.name }}</a>
+      <nav class="site-nav">
+        <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}class="active"{% endif %}>About</a>
+        <a href="{{ '/news/' | relative_url }}" {% if page.url == '/news/' %}class="active"{% endif %}>News</a>
+        <a href="{{ '/publications/' | relative_url }}" {% if page.url == '/publications/' %}class="active"{% endif %}>Publications</a>
+        {% if site.data.profile.cv and site.data.profile.cv != "" %}<a href="{{ site.data.profile.cv | relative_url }}">CV</a>{% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; {{ site.time | date: '%Y' }} {{ site.data.profile.name }}
+      · <a href="{{ '/feed/news.xml' | relative_url }}">RSS</a>
+      · Last updated {{ site.time | date: '%b %-d, %Y' }}
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,51 @@
+# ------------------------------------------------------------
+# 个人信息（根据 CV 填写，只放适合公开的内容）
+# 也可以在 Pages CMS 后台的 "Profile" 里直接改
+# ------------------------------------------------------------
+name: Zihan Zhong
+name_native: ""                  # 中文名，想显示就填，例如 钟XX
+position: Ph.D. Student
+affiliation: You Lab, SUNY College of Environmental Science and Forestry (SUNY ESF)
+photo: ""                        # 不放照片；以后想放就填 /assets/img/me.jpg
+
+bio: |
+  I am a Ph.D. student in the [You Lab](https://www.environresearch.net) at the
+  SUNY College of Environmental Science and Forestry (SUNY ESF). My research interests include
+  microbial ecology and evolution, and food, environmental, and gut microbiomes.
+
+  I received my B.S. in Biology (minor in Chemistry) from the Institute for Advanced Study,
+  Shenzhen University. As an undergraduate, I worked in the Laboratory of Ecotoxicology on
+  marine diatoms, studying their physiology under silicon limitation and their interactions
+  with microplastics.
+
+research_interests:
+  - Microbial ecology and evolution
+  - Food, environmental, and gut microbiomes
+  - Multi-omics
+  - Drug selection and delivery
+  - Biotechnology
+
+education:
+  - degree: Ph.D. Student
+    school: SUNY College of Environmental Science and Forestry
+    years: 2025 – present
+  - degree: B.S. in Biology (Minor in Chemistry)
+    school: Institute for Advanced Study, Shenzhen University
+    years: 2020 – 2024
+
+awards:
+  - AIChE Conference Travel Grant (2026)
+  - Star of Study, Shenzhen University (2023)
+  - First Prize Scholarship for Top Student in Innovation (2022, 2023)
+  - Second Prize Scholarship for Top Student in Innovation (2021)
+  - First Prize Freshman Scholarship, Shenzhen University (2020)
+
+# 联系方式和链接：留空 "" 就不显示
+# 建议用学校邮箱，并写成 name [at] esf [dot] edu 的形式防止被爬虫抓取
+email: ""
+office: ""
+cv: ""                           # 想公开 CV 时，把删掉隐私信息的 PDF 放到 assets/cv.pdf，这里填 /assets/cv.pdf
+google_scholar: ""
+github: ""
+linkedin: https://www.linkedin.com/in/zihan-zhong-5a85682aa/
+orcid: ""

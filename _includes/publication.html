@@ -1,0 +1,10 @@
+<li class="pub">
+  <div class="pub-title">{{ include.pub.title }}</div>
+  <div class="pub-authors">{{ include.pub.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</div>
+  <div class="pub-venue"><em>{{ include.pub.venue }}</em>, {{ include.pub.year }}</div>
+  <div class="pub-links">
+    {% if include.pub.pdf and include.pub.pdf != "" %}<a href="{{ include.pub.pdf }}">PDF</a>{% endif %}
+    {% if include.pub.doi and include.pub.doi != "" %}<a href="{{ include.pub.doi }}">DOI</a>{% endif %}
+    {% if include.pub.code and include.pub.code != "" %}<a href="{{ include.pub.code }}">Code</a>{% endif %}
+  </div>
+</li>

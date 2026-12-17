@@ -1,0 +1,17 @@
+{% comment %}
+  用法：{% include news-list.html limit=5 %}；不写 limit 就显示全部
+{% endcomment %}
+{% assign items = site.news | sort: "date" | reverse %}
+{% if include.limit %}{% assign items = items | slice: 0, include.limit %}{% endif %}
+<ul class="news-list">
+  {% for item in items %}
+  <li class="news-item">
+    <time class="news-date" datetime="{{ item.date | date_to_xmlschema }}">{{ item.date | date: "%b %-d, %Y" }}</time>
+    <div class="news-body">
+      <span class="news-title">{{ item.title }}</span>
+      {% assign body = item.content | strip %}
+      {% if body != "" %}<div class="news-content">{{ item.content | markdownify }}</div>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
